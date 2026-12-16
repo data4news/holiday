@@ -194,6 +194,9 @@ a { color: var(--gold); }
   z-index: 5;
 }
 
+/* the top ornament sits under the star, so its label goes below */
+.ornament.first .label { bottom: auto; top: calc(100% + 10px); }
+
 .label strong { font-weight: 600; }
 
 .label small {

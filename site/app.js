@@ -152,7 +152,7 @@ function render(ornaments) {
     if (!pos) return;
     const first = i === 0;
     const a = document.createElement('a');
-    a.className = 'ornament';
+    a.className = first ? 'ornament first' : 'ornament';
     a.href = o.url;
     a.setAttribute('aria-label', `@${o.login}${first ? ', the first ornament' : ''}`);
     a.style.setProperty('--x', (pos.x / W) * 100);
