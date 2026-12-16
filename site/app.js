@@ -182,16 +182,6 @@ async function fetchJson(url) {
 }
 
 async function load() {
-  // ?demo=40 previews a fuller tree with placeholder ornaments.
-  const demo = parseInt(new URLSearchParams(location.search).get('demo'), 10);
-  if (demo > 0) {
-    const root = fallbackRoot(SOURCE);
-    render([root, ...Array.from({ length: demo - 1 }, (_, i) => ({
-      ...root, login: `elf-${i + 1}`, avatar: `https://avatars.githubusercontent.com/u/${(i + 1) * 97}?v=4`, published: i % 3 !== 0,
-    }))]);
-    return;
-  }
-
   let cached = null;
   try {
     const res = await fetch('ornaments.json', { cache: 'no-cache' });
