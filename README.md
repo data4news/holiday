@@ -1,8 +1,8 @@
-# holiday-season 🎄
+# AI Club Holiday Tree 🎄
 
 A holiday tree where every ornament is someone's website.
 
-**Tree:** https://data4news.com/holiday-season/
+**Tree:** https://data4news.com/holiday
 **First ornament:** [dmil/holiday-site](https://github.com/dmil/holiday-site)
 
 ## How it works
