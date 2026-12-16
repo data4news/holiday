@@ -2,7 +2,7 @@
 
 A holiday tree where every ornament is someone's website.
 
-**Tree:** https://data4news.com/holiday
+**Tree:** https://tree.jschoolai.club
 **First ornament:** [dmil/holiday-site](https://github.com/dmil/holiday-site)
 
 ## How it works
