@@ -1,0 +1,9 @@
+{
+  "name": "holiday-season",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-ornaments.js",
+    "serve": "python3 -m http.server 8000 --directory site"
+  }
+}
