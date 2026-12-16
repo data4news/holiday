@@ -19,9 +19,32 @@
       <p class="sub"><span id="count">lighting the tree…</span></p>
     </header>
 
-    <div class="tree" id="tree">
-      <svg id="tree-art" viewBox="0 0 300 400" aria-hidden="true"></svg>
-      <nav class="ornaments" id="ornaments" aria-label="Ornaments"></nav>
+    <div class="stage">
+      <div class="tree" id="tree">
+        <svg id="tree-art" viewBox="0 0 300 400" aria-hidden="true"></svg>
+        <nav class="ornaments" id="ornaments" aria-label="Ornaments"></nav>
+      </div>
+
+      <!-- Desktop only: a live peek at the hovered ornament's site -->
+      <aside class="preview" id="preview" aria-label="Site preview">
+        <p class="preview-hint">hover an ornament to peek inside</p>
+        <a class="window" id="preview-link" href="#">
+          <span class="bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url" id="preview-url"></span>
+          </span>
+          <span class="viewport" id="preview-viewport">
+            <iframe id="preview-frame" title="Preview of the ornament's site" tabindex="-1"
+              sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+            <span class="unlit" id="preview-unlit" hidden>
+              <img id="preview-avatar" alt="">
+              <span>This site isn't lit yet.<br>Its owner still needs to turn on GitHub Pages.</span>
+            </span>
+            <span class="loading" id="preview-loading" hidden></span>
+          </span>
+        </a>
+        <p class="caption"><strong id="preview-login"></strong> <span id="preview-note"></span></p>
+      </aside>
     </div>
 
     <footer>

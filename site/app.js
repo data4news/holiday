@@ -135,6 +135,62 @@ function avatarUrl(url, px) {
   }
 }
 
+// ---------- preview window ----------
+
+const PREVIEW_MQ = matchMedia('(hover: hover) and (min-width: 960px)');
+const pv = Object.fromEntries(
+  ['link', 'url', 'viewport', 'frame', 'unlit', 'avatar', 'loading', 'login', 'note']
+    .map((k) => [k, document.getElementById(`preview-${k}`)]),
+);
+let previewKey = null;
+let previewTimer = null;
+let ornamentList = [];
+
+function noteFor(o, first) {
+  return first ? 'the first ornament ✨' : o.published ? '' : 'site not lit yet';
+}
+
+function showPreview(o, first) {
+  if (!PREVIEW_MQ.matches || previewKey === o.login) return;
+  previewKey = o.login;
+
+  pv.link.href = o.url;
+  pv.url.textContent = o.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  pv.login.textContent = `@${o.login}`;
+  pv.note.textContent = noteFor(o, first);
+
+  if (o.published) {
+    pv.unlit.hidden = true;
+    pv.frame.hidden = false;
+    pv.loading.hidden = false;
+    pv.frame.src = o.url;
+  } else {
+    // github.com refuses to be framed, so unpublished forks get a card instead.
+    pv.frame.hidden = true;
+    pv.loading.hidden = true;
+    pv.frame.src = 'about:blank';
+    pv.avatar.src = avatarUrl(o.avatar, 200);
+    pv.unlit.hidden = false;
+  }
+}
+
+function schedulePreview(o, first) {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => showPreview(o, first), 120);
+}
+
+pv.frame.addEventListener('load', () => { pv.loading.hidden = true; });
+
+new ResizeObserver(([entry]) => {
+  pv.viewport.style.setProperty('--scale', entry.contentRect.width / 1024);
+}).observe(pv.viewport);
+
+PREVIEW_MQ.addEventListener('change', () => {
+  if (PREVIEW_MQ.matches && !previewKey && ornamentList.length) showPreview(ornamentList[0], true);
+});
+
+// ---------- ornaments ----------
+
 let current = '';
 
 function render(ornaments) {
@@ -162,7 +218,9 @@ function render(ornaments) {
     a.style.setProperty('--delay', `${-((i * 0.73) % 4)}s`);
     a.style.setProperty('--ring', first ? FIRST_RING : RINGS[i % RINGS.length]);
 
-    const note = first ? 'the first ornament ✨' : o.published ? '' : 'site not lit yet';
+    const note = noteFor(o, first);
+    a.addEventListener('mouseenter', () => schedulePreview(o, first));
+    a.addEventListener('focus', () => schedulePreview(o, first));
     a.innerHTML = `
       <span class="swing">
         <span class="bauble"><img src="${escapeHtml(avatarUrl(o.avatar, 120))}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
@@ -170,6 +228,10 @@ function render(ornaments) {
       <span class="label"><strong>@${escapeHtml(o.login)}</strong>${note ? `<small>${note}</small>` : ''}</span>`;
     container.appendChild(a);
   });
+
+  // Until someone hovers, the window shows the first ornament.
+  ornamentList = ornaments;
+  if (!previewKey && ornaments.length) showPreview(ornaments[0], true);
 
   const n = ornaments.length;
   document.getElementById('count').textContent = `${n} ornament${n === 1 ? '' : 's'} and counting`;
